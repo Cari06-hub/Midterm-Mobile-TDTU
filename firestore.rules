@@ -1,0 +1,64 @@
+rules_version = '2';
+
+// Paste this file into Firebase Console > Firestore Database > Rules, then press "Publish".
+// The app hides buttons by role, and these rules enforce the same permissions on the server,
+// so an employee cannot change data even with a modified app.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function hasProfile() {
+      return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+    function me() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function isActive() {
+      return hasProfile() && me().status == 'Normal';
+    }
+    function isAdmin() {
+      return isActive() && me().role == 'admin';
+    }
+    function canEditStudents() {
+      return isActive() && me().role in ['admin', 'manager'];
+    }
+
+    // ---------------------------------------------------------------- users
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+
+      // Admin creates accounts. The only self-created profile is the built-in admin.
+      allow create: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+            && request.auth.token.email == 'admin@studentapp.com'
+            && request.resource.data.role == 'admin');
+
+      // Admin edits everything; any user may only change their own profile picture.
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['avatarBase64']));
+
+      allow delete: if isAdmin();
+
+      match /loginHistory/{recordId} {
+        allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+        allow create: if signedIn() && request.auth.uid == uid;
+        allow update: if false;
+        allow delete: if isAdmin();
+      }
+    }
+
+    // ---------------------------------------------------------------- students
+    match /students/{studentId} {
+      allow read: if isActive();                 // admin, manager, employee
+      allow create, update, delete: if canEditStudents(); // admin, manager
+
+      match /certificates/{certId} {
+        allow read: if isActive();
+        allow create, update, delete: if canEditStudents();
+      }
+    }
+  }
+}
