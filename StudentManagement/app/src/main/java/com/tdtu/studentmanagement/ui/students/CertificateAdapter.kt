@@ -14,10 +14,18 @@ import com.tdtu.studentmanagement.util.DateUtil
 import com.tdtu.studentmanagement.util.visible
 
 class CertificateAdapter(
-    private val canEdit: Boolean,
+    canEdit: Boolean,
     private val onEdit: (Certificate) -> Unit,
     private val onDelete: (Certificate) -> Unit
 ) : ListAdapter<Certificate, CertificateAdapter.VH>(DIFF) {
+
+    /** Shows or hides the edit/delete buttons; changes when the admin changes the user's role. */
+    var canEdit: Boolean = canEdit
+        set(value) {
+            if (field == value) return
+            field = value
+            notifyItemRangeChanged(0, itemCount)
+        }
 
     class VH(val b: ItemCertificateBinding) : RecyclerView.ViewHolder(b.root)
 

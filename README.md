@@ -37,8 +37,8 @@ Các tài khoản manager và employee do admin tạo trong ứng dụng.
    *"Cannot find a Java installation ... Java 21"*:
    - bấm vào link **Install required toolchain** trong thông báo lỗi, hoặc tự cài JDK 21
      (ví dụ Eclipse Temurin 21), sau đó
-   - mở file `gradle.properties`, sửa dòng `org.gradle.java.installations.paths` thành đường dẫn thư mục JDK đó
-     (hoặc xoá dòng này nếu JDK được cài bằng bộ cài Windows), rồi Sync lại.
+   - nếu Gradle vẫn không tìm thấy JDK đó, mở file `gradle.properties`, bỏ dấu `#` ở dòng
+     `org.gradle.java.installations.paths` và sửa thành đường dẫn thư mục JDK 21 trên máy, rồi Sync lại.
 3. Nếu Android Studio gợi ý nâng cấp Android Gradle Plugin, chọn **"Don't ask again for this project"**.
 4. Bấm **Run ▶** và đăng nhập bằng một trong các tài khoản ở trên.
 
@@ -139,7 +139,7 @@ app/src/main/java/com/tdtu/studentmanagement/
 
 | Lỗi | Cách khắc phục |
 |---|---|
-| Sync báo *Cannot find a Java installation matching Java 21* | Cài JDK 21 và sửa `org.gradle.java.installations.paths` trong `gradle.properties` (xem phần *Cách chạy*) |
+| Sync báo *Cannot find a Java installation matching Java 21* | Cài JDK 21; nếu vẫn lỗi, khai báo `org.gradle.java.installations.paths` trong `gradle.properties` (xem phần *Cách chạy*) |
 | Sync báo *Gradle JVM version 25 is incompatible* | Settings → Build Tools → Gradle → Gradle JVM criteria → Version **21** |
 | `File google-services.json is missing` | Đặt file vào thư mục `app/` (không phải thư mục gốc) |
 | Đăng nhập báo *PERMISSION_DENIED* | Chưa áp dụng luật trong `firestore.rules` lên Firebase |
