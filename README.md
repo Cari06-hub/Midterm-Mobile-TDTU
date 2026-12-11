@@ -11,6 +11,13 @@ Toàn bộ dữ liệu được lưu trên **Cloud Firestore** và mọi danh s�
 | 52400154 | Thạch Minh Sang |
 | 52400001 | Khưu Tuấn Anh |
 
+## Báo cáo
+
+- [`docs/Report_midterm_mobile.docx`](docs/Report_midterm_mobile.docx): bản Word để chỉnh sửa.
+- [`docs/Report_midterm_mobile.pdf`](docs/Report_midterm_mobile.pdf): bản PDF để xem nhanh.
+
+Trước khi nộp, cần điền tên giảng viên hướng dẫn ở trang bìa phụ và chèn ảnh Hình 4.7. Hai chỗ này đang được tô vàng. Sau khi sửa trong Word, nhấn chuột phải vào Mục lục và chọn **Update Field** để cập nhật lại số trang.
+
 ## Tài khoản dùng thử
 
 | Email | Mật khẩu | Vai trò |
