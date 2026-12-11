@@ -44,6 +44,61 @@ public final class DateUtil {
         }
     }
 
+    /** Whole years between an ISO date and today, or -1 when the date is empty or invalid. */
+    public static int age(String iso) {
+        if (iso == null || iso.trim().isEmpty()) return -1;
+        try {
+            Date date = fmt(ISO).parse(iso);
+            if (date == null) return -1;
+            Calendar birth = Calendar.getInstance();
+            birth.setTime(date);
+            Calendar today = Calendar.getInstance();
+            int years = today.get(Calendar.YEAR) - birth.get(Calendar.YEAR);
+            if (today.get(Calendar.DAY_OF_YEAR) < birth.get(Calendar.DAY_OF_YEAR)) years--;
+            return Math.max(years, -1);
+        } catch (ParseException e) {
+            return -1;
+        }
+    }
+
+    /** "2023-06-10" -> {"JUN", "2023"} for the certificate date block; null when empty. */
+    public static String[] monthYear(String iso) {
+        if (iso == null || iso.trim().isEmpty()) return null;
+        try {
+            Date date = fmt(ISO).parse(iso);
+            if (date == null) return null;
+            return new String[]{
+                    new SimpleDateFormat("MMM", Locale.US).format(date).toUpperCase(Locale.US),
+                    new SimpleDateFormat("yyyy", Locale.US).format(date)};
+        } catch (ParseException e) {
+            return null;
+        }
+    }
+
+    /** Day header of the login history: "Today", "Yesterday", or the weekday name. */
+    public static String dayLabel(Date date) {
+        Calendar day = Calendar.getInstance();
+        day.setTime(date);
+        Calendar today = Calendar.getInstance();
+        if (sameDay(day, today)) return "Today";
+        today.add(Calendar.DAY_OF_YEAR, -1);
+        if (sameDay(day, today)) return "Yesterday";
+        return new SimpleDateFormat("EEEE", Locale.US).format(date);
+    }
+
+    private static boolean sameDay(Calendar a, Calendar b) {
+        return a.get(Calendar.YEAR) == b.get(Calendar.YEAR)
+                && a.get(Calendar.DAY_OF_YEAR) == b.get(Calendar.DAY_OF_YEAR);
+    }
+
+    public static String formatDate(Date date) {
+        return fmt(DISPLAY).format(date);
+    }
+
+    public static String formatTime(Date date) {
+        return new SimpleDateFormat("HH:mm:ss", Locale.US).format(date);
+    }
+
     public static String formatTimestamp(Timestamp ts) {
         if (ts == null) return "—";
         return new SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.US).format(ts.toDate());

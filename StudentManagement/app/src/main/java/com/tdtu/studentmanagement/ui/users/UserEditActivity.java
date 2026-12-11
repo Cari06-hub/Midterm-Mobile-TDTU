@@ -10,6 +10,7 @@ import com.google.firebase.FirebaseNetworkException;
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
 import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseAuthWeakPasswordException;
+import com.tdtu.studentmanagement.R;
 import com.tdtu.studentmanagement.data.Roles;
 import com.tdtu.studentmanagement.data.Session;
 import com.tdtu.studentmanagement.data.UserRepository;
@@ -53,6 +54,7 @@ public class UserEditActivity extends BaseActivity {
         setContentView(b.getRoot());
         uid = getIntent().getStringExtra(EXTRA_UID);
         setupToolbar(b.toolbar, uid == null ? "Add user" : "Edit user");
+        b.toolbar.setNavigationIcon(R.drawable.ic_close);
 
         b.ddRole.setSimpleItems(ROLE_LABELS);
         b.ddStatus.setSimpleItems(STATUSES);

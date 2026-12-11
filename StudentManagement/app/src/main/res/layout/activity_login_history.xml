@@ -1,46 +1,190 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Login history of one account: who, summary tiles, then sign-ins grouped by day. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+    android:background="@color/surface_bg"
     android:orientation="vertical">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
-        style="@style/AppToolbar"
-        android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar" />
+        style="@style/AppToolbar" />
 
-    <TextView
-        android:id="@+id/tvSummary"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingStart="16dp"
-        android:paddingTop="12dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="4dp"
-        android:textColor="@color/text_secondary"
-        android:textSize="13sp" />
-
-    <FrameLayout
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvHistory"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:paddingBottom="16dp" />
-
-        <TextView
-            android:id="@+id/tvEmpty"
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:padding="24dp"
-            android:text="No login records yet."
-            android:textColor="@color/text_secondary"
-            android:visibility="gone" />
-    </FrameLayout>
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="32dp">
+
+            <!-- Account -->
+            <LinearLayout
+                style="@style/Group"
+                android:layout_marginHorizontal="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <FrameLayout
+                    android:layout_width="40dp"
+                    android:layout_height="40dp">
+
+                    <TextView
+                        android:id="@+id/tvInitials"
+                        style="@style/AvatarInitials"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        tools:text="TB" />
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/imgAvatar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Profile picture"
+                        android:visibility="gone"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Corner12" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvName"
+                        style="@style/Text.BodyMedium"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        tools:text="Trần Quốc Bảo" />
+
+                    <TextView
+                        android:id="@+id/tvEmail"
+                        style="@style/Text.Caption"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        tools:text="bao.tran@studentapp.com" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvStatus"
+                    style="@style/Badge"
+                    android:layout_marginStart="8dp"
+                    android:visibility="gone"
+                    tools:text="Locked"
+                    tools:visibility="visible" />
+            </LinearLayout>
+
+            <!-- Summary tiles -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="12dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_group_single"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp">
+
+                    <TextView
+                        android:id="@+id/tvSuccessCount"
+                        style="@style/Text.Headline"
+                        android:textColor="@color/success"
+                        tools:text="3" />
+
+                    <TextView
+                        style="@style/Text.Caption"
+                        android:text="Successful" />
+                </LinearLayout>
+
+                <Space
+                    android:layout_width="8dp"
+                    android:layout_height="0dp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_group_single"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp">
+
+                    <TextView
+                        android:id="@+id/tvBlockedCount"
+                        style="@style/Text.Headline"
+                        android:textColor="@color/rose"
+                        tools:text="3" />
+
+                    <TextView
+                        style="@style/Text.Caption"
+                        android:text="Blocked" />
+                </LinearLayout>
+
+                <Space
+                    android:layout_width="8dp"
+                    android:layout_height="0dp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_group_single"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp">
+
+                    <TextView
+                        android:id="@+id/tvDeviceCount"
+                        style="@style/Text.Headline"
+                        android:textColor="@color/text_primary"
+                        tools:text="3" />
+
+                    <TextView
+                        style="@style/Text.Caption"
+                        android:text="Devices" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvSummary"
+                style="@style/PageSubtitle"
+                android:layout_marginTop="8dp"
+                tools:text="Last successful login: 10/12/2026 17:02:09" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+
+            <TextView
+                android:id="@+id/tvEmpty"
+                style="@style/Group"
+                android:layout_width="match_parent"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:padding="24dp"
+                android:text="No sign-ins recorded yet."
+                android:textAppearance="@style/TextAppearance.App.Body14"
+                android:textColor="@color/text_secondary"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </LinearLayout>

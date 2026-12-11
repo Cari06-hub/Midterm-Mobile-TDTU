@@ -1,92 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- One account. The role header ("Managers  2 ───") and the group shape are set by the adapter. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    style="@style/ListCard">
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp">
 
     <LinearLayout
+        android:id="@+id/header"
+        style="@style/SectionHeader"
+        android:paddingTop="20dp">
+
+        <TextView
+            android:id="@+id/tvGroup"
+            style="@style/Text.Index"
+            tools:text="Managers" />
+
+        <TextView
+            android:id="@+id/tvGroupCount"
+            style="@style/Text.Caption"
+            android:layout_marginStart="8dp"
+            tools:text="2" />
+
+        <View style="@style/Rule" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/row"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="14dp"
-        android:paddingTop="12dp"
-        android:paddingEnd="4dp"
-        android:paddingBottom="12dp">
-
-        <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/imgAvatar"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
-            android:background="@color/primary_container"
-            android:scaleType="centerCrop"
-            app:shapeAppearanceOverlay="@style/ShapeCircle" />
+        android:background="@drawable/bg_group_single"
+        android:orientation="vertical">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:id="@+id/content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:minHeight="72dp"
+            android:orientation="horizontal"
+            android:paddingVertical="12dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="4dp">
 
-            <TextView
-                android:id="@+id/tvName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:textColor="@color/text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+            <FrameLayout
+                android:layout_width="40dp"
+                android:layout_height="40dp">
 
-            <TextView
-                android:id="@+id/tvEmail"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:textColor="@color/text_secondary"
-                android:textSize="13sp" />
+                <TextView
+                    android:id="@+id/tvInitials"
+                    style="@style/AvatarInitials"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    tools:text="TB" />
 
-            <TextView
-                android:id="@+id/tvDetail"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/text_secondary"
-                android:textSize="13sp" />
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/imgAvatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Profile picture"
+                    android:visibility="gone"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Corner12" />
+            </FrameLayout>
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:orientation="horizontal">
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/tvRole"
-                    style="@style/Chip.Label"
-                    android:layout_marginEnd="6dp" />
+                    android:id="@+id/tvName"
+                    style="@style/Text.BodyMedium"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    tools:text="Trần Quốc Bảo" />
 
                 <TextView
-                    android:id="@+id/tvStatus"
-                    style="@style/Chip.Label" />
+                    android:id="@+id/tvEmail"
+                    style="@style/Text.Caption"
+                    android:layout_marginTop="1dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    tools:text="bao.tran@studentapp.com" />
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvStatus"
+                style="@style/Text.CaptionMedium"
+                android:layout_marginStart="8dp"
+                android:drawablePadding="5dp"
+                android:gravity="center_vertical"
+                app:drawableStartCompat="@drawable/dot"
+                tools:text="Normal" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMore"
+                style="@style/ToolbarIcon"
+                android:contentDescription="User actions"
+                app:icon="@drawable/ic_more" />
         </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnHistory"
-            style="@style/Widget.Material3.Button.IconButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:contentDescription="Login history"
-            app:icon="@drawable/ic_history"
-            app:iconTint="@color/primary" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnDelete"
-            style="@style/Widget.Material3.Button.IconButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:contentDescription="Delete user"
-            app:icon="@drawable/ic_delete"
-            app:iconTint="@color/danger" />
+        <View
+            android:id="@+id/divider"
+            style="@style/InsetDivider"
+            android:layout_marginStart="70dp" />
     </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+</LinearLayout>

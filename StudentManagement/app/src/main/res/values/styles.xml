@@ -1,0 +1,272 @@
+<resources>
+
+    <!-- ============================================================ type scale
+         Display/Headline/Index use Lora; everything else Be Vietnam Pro. -->
+    <style name="TextAppearance.App.Display" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/lora_semibold</item>
+        <item name="fontFamily">@font/lora_semibold</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.App.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/lora_semibold</item>
+        <item name="fontFamily">@font/lora_semibold</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.App.Index" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/lora_semibold</item>
+        <item name="fontFamily">@font/lora_semibold</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.App.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.App.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.App.Body14" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.App.BodyMedium" parent="TextAppearance.App.Body">
+        <item name="android:fontFamily">@font/be_vietnam_pro_medium</item>
+        <item name="fontFamily">@font/be_vietnam_pro_medium</item>
+    </style>
+
+    <style name="TextAppearance.App.BodySmall" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.App.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.App.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.App.CaptionMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/be_vietnam_pro_medium</item>
+        <item name="fontFamily">@font/be_vietnam_pro_medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.App.NavActive" parent="TextAppearance.App.CaptionMedium">
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+    </style>
+
+    <style name="TextAppearance.App.Overline" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <!-- ============================================================ TextView styles -->
+    <style name="Text" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="Text.Display">
+        <item name="android:textAppearance">@style/TextAppearance.App.Display</item>
+        <item name="android:textColor">@color/brand_deep</item>
+    </style>
+
+    <style name="Text.Headline">
+        <item name="android:textAppearance">@style/TextAppearance.App.Headline</item>
+    </style>
+
+    <style name="Text.Index">
+        <item name="android:textAppearance">@style/TextAppearance.App.Index</item>
+        <item name="android:textColor">@color/mustard_ink</item>
+    </style>
+
+    <style name="Text.Title">
+        <item name="android:textAppearance">@style/TextAppearance.App.Title</item>
+    </style>
+
+    <style name="Text.Body">
+        <item name="android:textAppearance">@style/TextAppearance.App.Body</item>
+    </style>
+
+    <style name="Text.BodyMedium">
+        <item name="android:textAppearance">@style/TextAppearance.App.BodyMedium</item>
+    </style>
+
+    <style name="Text.BodySmall">
+        <item name="android:textAppearance">@style/TextAppearance.App.BodySmall</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="Text.Label">
+        <item name="android:textAppearance">@style/TextAppearance.App.Label</item>
+    </style>
+
+    <style name="Text.Caption">
+        <item name="android:textAppearance">@style/TextAppearance.App.Caption</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="Text.CaptionMedium">
+        <item name="android:textAppearance">@style/TextAppearance.App.CaptionMedium</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="Text.Overline">
+        <item name="android:textAppearance">@style/TextAppearance.App.Overline</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- ============================================================ building blocks -->
+
+    <!-- Section header: "Certificates ───── 3" (Lora mustard title + rule) -->
+    <style name="SectionHeader" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+    <style name="Rule" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:background">@color/border_strong</item>
+    </style>
+
+    <!-- White group of rows: radius 12 + 1dp border -->
+    <style name="Group" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/bg_group_single</item>
+    </style>
+
+    <style name="InsetDivider" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">@color/border_divider</item>
+    </style>
+
+    <!-- Numbered form section: (1) Identity -->
+    <style name="FormSection" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:layout_marginBottom">14dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+    <style name="FormSectionTitle" parent="Text.Index">
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:textColor">@color/brand_deep</item>
+    </style>
+    <style name="StepNumber" parent="">
+        <item name="android:layout_width">28dp</item>
+        <item name="android:layout_height">28dp</item>
+        <item name="android:background">@drawable/bg_circle</item>
+        <item name="android:backgroundTint">@color/mustard_soft</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAppearance">@style/TextAppearance.App.Label</item>
+        <item name="android:textColor">@color/mustard_ink</item>
+    </style>
+
+    <!-- Small rounded label: role, status ("Admin", "Locked") -->
+    <style name="Badge" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">22dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_badge</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.App.CaptionMedium</item>
+    </style>
+
+    <!-- Initials avatar (rounded square) -->
+    <style name="AvatarInitials" parent="">
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_avatar</item>
+        <item name="android:backgroundTint">@color/brand_soft</item>
+        <item name="android:textColor">@color/brand_deep</item>
+        <item name="android:textAppearance">@style/TextAppearance.App.Label</item>
+    </style>
+
+    <style name="ToolbarIcon" parent="Widget.Material3.Button.IconButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="iconTint">@color/text_secondary</item>
+    </style>
+
+
+    <!-- ============================================================ page parts -->
+    <!-- Large Lora page title on the cream background ("Students", "My profile") -->
+    <style name="PageTitle" parent="Text.Display">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_marginStart">20dp</item>
+        <item name="android:layout_marginEnd">20dp</item>
+        <item name="android:layout_marginTop">4dp</item>
+    </style>
+    <style name="PageSubtitle" parent="Text.Caption">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_marginStart">20dp</item>
+        <item name="android:layout_marginEnd">20dp</item>
+        <item name="android:layout_marginTop">2dp</item>
+    </style>
+    <!-- Empty list message with an icon above it -->
+    <style name="EmptyState" parent="Text.Body">
+        <item name="android:layout_gravity">center</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">32dp</item>
+        <item name="android:drawableTop">@drawable/ic_search_empty</item>
+        <item name="android:drawablePadding">12dp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:visibility">gone</item>
+    </style>
+    <!-- Soft green info box with an (i) icon -->
+    <style name="Note" parent="Text.BodySmall">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:background">@drawable/bg_note</item>
+        <item name="android:drawableStart">@drawable/ic_info_brand</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:textColor">@color/brand_deep</item>
+    </style>
+    <!-- Label / value row ("Date of birth   15/03/2004") -->
+    <style name="FieldLabel" parent="Text.Caption">
+        <item name="android:layout_width">112dp</item>
+    </style>
+</resources>

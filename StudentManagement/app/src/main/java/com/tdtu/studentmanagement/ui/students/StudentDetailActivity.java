@@ -6,10 +6,10 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.widget.LinearLayout;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.ActionBar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -34,6 +34,7 @@ import com.tdtu.studentmanagement.util.UiUtil;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /** Full student information + certificate management (view / add / edit / delete / import / export). */
 public class StudentDetailActivity extends BaseActivity {
@@ -86,6 +87,7 @@ public class StudentDetailActivity extends BaseActivity {
         b = ActivityStudentDetailBinding.inflate(getLayoutInflater());
         setContentView(b.getRoot());
         setupToolbar(b.toolbar, "Student details");
+        b.idCard.setClipToOutline(true); // keep the card's decoration inside its rounded corners
 
         certAdapter = new CertificateAdapter(canEdit(), this::editCertificate, this::confirmDeleteCertificate);
         b.rvCertificates.setLayoutManager(new LinearLayoutManager(this));
@@ -120,38 +122,63 @@ public class StudentDetailActivity extends BaseActivity {
         certListener = StudentRepository.listenCertificates(docId, list -> {
             certificates = list;
             certAdapter.submitList(list);
-            b.tvCertCount.setText("Certificates (" + list.size() + ")");
+            b.tvCertCount.setText(String.valueOf(list.size()));
+            UiUtil.visible(b.rvCertificates, !list.isEmpty());
             UiUtil.visible(b.tvCertEmpty, list.isEmpty());
         }, e -> UiUtil.toast(this, "Cannot load certificates: " + e.getMessage()));
     }
 
     private void bind(Student s) {
-        ActionBar bar = getSupportActionBar();
-        if (bar != null) bar.setTitle(s.getFullName());
+        // ID card
         b.tvInitials.setText(TextUtil.initials(s.getFullName()));
         b.tvName.setText(s.getFullName());
-        b.tvSubtitle.setText(StudentAdapter.joinNotBlank(s.getStudentId(), s.getClassName()));
+        b.tvSubtitle.setText(s.getStudentId());
+        b.tvCardClass.setText(orDash(s.getClassName()));
+        b.tvCardFaculty.setText(orDash(s.getFaculty()));
         b.tvGpaBig.setText(UiUtil.formatGpa(s.getGpa()));
 
+        // Student information
         b.infoContainer.removeAllViews();
-        addInfo("Student ID", s.getStudentId());
-        addInfo("Full name", s.getFullName());
-        addInfo("Date of birth", DateUtil.isoToDisplay(s.getDob()));
-        addInfo("Gender", s.getGender());
-        addInfo("Email", s.getEmail());
-        addInfo("Phone", s.getPhone());
-        addInfo("Class", s.getClassName());
-        addInfo("Faculty", s.getFaculty());
-        addInfo("GPA", UiUtil.formatGpa(s.getGpa()) + " / " + Student.MAX_GPA);
-        addInfo("Address", s.getAddress());
-        addInfo("Created", DateUtil.formatTimestamp(s.getCreatedAt()));
-        addInfo("Last updated", DateUtil.formatTimestamp(s.getUpdatedAt()));
+        String dob = DateUtil.isoToDisplay(s.getDob());
+        int age = DateUtil.age(s.getDob());
+        addInfo(b.infoContainer, 0, "Date of birth", dob.isEmpty() ? "" : dob + (age >= 0 ? " · " + age + " years" : ""));
+        addInfo(b.infoContainer, 0, "Gender", s.getGender());
+        addInfo(b.infoContainer, 0, "Class", s.getClassName());
+        addInfo(b.infoContainer, 0, "Faculty", s.getFaculty());
+        addInfo(b.infoContainer, 0, "GPA", UiUtil.formatGpa(s.getGpa()) + " / " + Student.MAX_GPA);
+        addInfo(b.infoContainer, 0, "Created", DateUtil.formatTimestamp(s.getCreatedAt()));
+        addInfo(b.infoContainer, 0, "Last updated", DateUtil.formatTimestamp(s.getUpdatedAt()));
+
+        // Contact
+        b.contactContainer.removeAllViews();
+        addInfo(b.contactContainer, R.drawable.ic_phone, "Phone", s.getPhone());
+        addInfo(b.contactContainer, R.drawable.ic_mail, "Email", s.getEmail());
+        addInfo(b.contactContainer, R.drawable.ic_place, "Address", s.getAddress());
     }
 
-    private void addInfo(String label, String value) {
-        ItemInfoRowBinding row = ItemInfoRowBinding.inflate(getLayoutInflater(), b.infoContainer, true);
-        row.tvLabel.setText(label);
-        row.tvValue.setText(value == null || value.trim().isEmpty() ? "—" : value);
+    private static String orDash(String value) {
+        return value == null || value.trim().isEmpty() ? "—" : value;
+    }
+
+    /**
+     * Adds a row to a white group. With an icon the label is hidden (Contact rows);
+     * empty values are shown as "—" (or "No phone", "No email"...) in grey.
+     */
+    private void addInfo(LinearLayout container, int icon, String label, String value) {
+        ItemInfoRowBinding row = ItemInfoRowBinding.inflate(getLayoutInflater(), container, true);
+        UiUtil.visible(row.topDivider, container.getChildCount() > 1);
+        boolean empty = value == null || value.trim().isEmpty();
+        if (icon != 0) {
+            row.imgIcon.setImageResource(icon);
+            UiUtil.visible(row.imgIcon, true);
+            UiUtil.visible(row.tvLabel, false);
+            row.getRoot().setContentDescription(label);
+            row.tvValue.setText(empty ? "No " + label.toLowerCase(Locale.ROOT) : value);
+        } else {
+            row.tvLabel.setText(label);
+            row.tvValue.setText(empty ? "—" : value);
+        }
+        if (empty) row.tvValue.setTextColor(UiUtil.color(this, R.color.text_secondary));
     }
 
     /** Updates the menu, the add button and the certificate buttons to the current role. */
@@ -170,6 +197,8 @@ public class StudentDetailActivity extends BaseActivity {
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_student_detail, menu);
         for (int i = 0; i < menu.size(); i++) menu.getItem(i).setVisible(canEdit());
+        MenuItem delete = menu.findItem(R.id.action_delete);
+        delete.setTitle(UiUtil.danger(this, String.valueOf(delete.getTitle())));
         return true;
     }
 
@@ -195,7 +224,7 @@ public class StudentDetailActivity extends BaseActivity {
     private void confirmDeleteStudent() {
         Student s = student;
         if (s == null) return;
-        new MaterialAlertDialogBuilder(this)
+        UiUtil.showDanger(new MaterialAlertDialogBuilder(this)
                 .setTitle("Delete student")
                 .setMessage("Delete " + s.getFullName() + " (" + s.getStudentId() + ")?\nAll "
                         + certificates.size() + " certificate(s) will also be deleted.")
@@ -208,8 +237,7 @@ public class StudentDetailActivity extends BaseActivity {
                                 UiUtil.toast(this, "Delete failed: " + e.getMessage());
                             });
                 })
-                .setNegativeButton("Cancel", null)
-                .show();
+                .setNegativeButton("Cancel", null));
     }
 
     // ------------------------------------------------------------------ certificates
@@ -227,15 +255,14 @@ public class StudentDetailActivity extends BaseActivity {
     }
 
     private void confirmDeleteCertificate(Certificate cert) {
-        new MaterialAlertDialogBuilder(this)
+        UiUtil.showDanger(new MaterialAlertDialogBuilder(this)
                 .setTitle("Delete certificate")
                 .setMessage("Delete \"" + cert.getName() + "\"?")
                 .setPositiveButton("Delete", (dialog, which) ->
                         StudentRepository.deleteCertificate(docId, cert.getId())
                                 .addOnSuccessListener(v -> UiUtil.toast(this, "Certificate deleted"))
                                 .addOnFailureListener(e -> UiUtil.toast(this, "Delete failed: " + e.getMessage())))
-                .setNegativeButton("Cancel", null)
-                .show();
+                .setNegativeButton("Cancel", null));
     }
 
     private void chooseExportFormat() {

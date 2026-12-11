@@ -1,0 +1,6 @@
+<resources>
+    <!-- Dark navigation-bar icons on the white bottom bar (API 27+). -->
+    <style name="Theme.StudentManagement" parent="Base.Theme.StudentManagement">
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

@@ -8,7 +8,6 @@ import androidx.fragment.app.Fragment;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.tdtu.studentmanagement.R;
 import com.tdtu.studentmanagement.data.AppUser;
-import com.tdtu.studentmanagement.data.Roles;
 import com.tdtu.studentmanagement.data.Session;
 import com.tdtu.studentmanagement.data.UserRepository;
 import com.tdtu.studentmanagement.databinding.ActivityMainBinding;
@@ -35,6 +34,8 @@ public class MainActivity extends AppCompatActivity {
         b = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(b.getRoot());
         setSupportActionBar(b.toolbar);
+        // Each tab draws its own large title; the toolbar only holds the menu actions.
+        if (getSupportActionBar() != null) getSupportActionBar().setDisplayShowTitleEnabled(false);
         applyRole();
 
         b.bottomNav.setOnItemSelectedListener(item -> {
@@ -63,7 +64,6 @@ public class MainActivity extends AppCompatActivity {
     private void applyRole() {
         AppUser user = Session.getCurrentUser();
         if (user == null) return;
-        b.toolbar.setSubtitle(user.getName() + " · " + Roles.label(user.getRole()));
         b.bottomNav.getMenu().findItem(R.id.nav_users).setVisible(Session.isAdmin());
         if (!Session.isAdmin() && b.bottomNav.getSelectedItemId() == R.id.nav_users) {
             b.bottomNav.setSelectedItemId(R.id.nav_students);

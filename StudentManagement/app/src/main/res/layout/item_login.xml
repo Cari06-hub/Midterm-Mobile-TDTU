@@ -1,49 +1,95 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/ListCard">
+<!-- One sign-in. The day header ("Today  11/12/2026 ───") and the group shape are set by the adapter. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp">
 
     <LinearLayout
+        android:id="@+id/header"
+        style="@style/SectionHeader"
+        android:paddingTop="20dp">
+
+        <TextView
+            android:id="@+id/tvDay"
+            style="@style/Text.Index"
+            tools:text="Today" />
+
+        <TextView
+            android:id="@+id/tvDate"
+            style="@style/Text.Caption"
+            android:layout_marginStart="8dp"
+            tools:text="11/12/2026" />
+
+        <View style="@style/Rule" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/row"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="14dp">
-
-        <View
-            android:id="@+id/viewDot"
-            android:layout_width="12dp"
-            android:layout_height="12dp"
-            android:background="@drawable/bg_circle" />
+        android:background="@drawable/bg_group_single"
+        android:orientation="vertical">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:gravity="center_vertical"
+            android:minHeight="64dp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp">
+
+            <FrameLayout
+                android:id="@+id/iconBox"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_rounded_10">
+
+                <ImageView
+                    android:id="@+id/imgIcon"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/ic_device" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvDevice"
+                    style="@style/Text.BodyMedium"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    tools:text="samsung SM-A546E (Android 14)" />
+
+                <TextView
+                    android:id="@+id/tvNote"
+                    style="@style/Text.Caption"
+                    android:layout_marginTop="1dp"
+                    tools:text="Login successful" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvTime"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/text_primary"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvDevice"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textColor="@color/text_secondary"
-                android:textSize="13sp" />
-
-            <TextView
-                android:id="@+id/tvNote"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textSize="13sp" />
+                style="@style/Text.Caption"
+                android:layout_marginStart="8dp"
+                android:fontFeatureSettings="tnum"
+                tools:text="09:41:12" />
         </LinearLayout>
+
+        <View
+            android:id="@+id/divider"
+            style="@style/InsetDivider"
+            android:layout_marginStart="70dp" />
     </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+</LinearLayout>

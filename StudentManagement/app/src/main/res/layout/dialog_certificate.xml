@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
@@ -38,7 +39,9 @@
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilIssueDate"
             style="@style/FormField"
-            android:hint="Issue date">
+            android:hint="Issue date"
+            app:endIconDrawable="@drawable/ic_calendar"
+            app:endIconMode="custom">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/edtIssueDate"
@@ -53,7 +56,9 @@
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilExpiryDate"
             style="@style/FormField"
-            android:hint="Expiry date">
+            android:hint="Expiry date"
+            app:endIconDrawable="@drawable/ic_calendar"
+            app:endIconMode="custom">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/edtExpiryDate"

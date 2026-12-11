@@ -2,19 +2,16 @@ package com.tdtu.studentmanagement.util;
 
 import android.content.Context;
 import android.content.ContentResolver;
-import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Matrix;
 import android.net.Uri;
 import android.util.Base64;
-import android.view.ViewGroup;
+import android.view.View;
 import android.widget.ImageView;
+import android.widget.TextView;
 
-import androidx.core.content.ContextCompat;
 import androidx.exifinterface.media.ExifInterface;
-
-import com.tdtu.studentmanagement.R;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -91,21 +88,22 @@ public final class ImageUtil {
         }
     }
 
-    /** Shows the user's picture, or a default person icon when there is none. */
-    public static void loadAvatar(ImageView view, String base64) {
+    /**
+     * Shows the user's picture; when there is none the picture is hidden and the initials
+     * square behind it ("NA") is shown instead.
+     */
+    public static void loadAvatar(ImageView image, TextView initials, String base64, String name) {
         Bitmap bitmap = base64 != null && !base64.isEmpty() ? base64ToBitmap(base64) : null;
+        initials.setText(TextUtil.initials(name == null ? "" : name));
         if (bitmap != null) {
-            view.setPadding(0, 0, 0, 0);
-            view.setImageTintList(null);
-            view.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            view.setImageBitmap(bitmap);
+            image.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            image.setImageBitmap(bitmap);
+            image.setVisibility(View.VISIBLE);
+            initials.setVisibility(View.INVISIBLE);
         } else {
-            ViewGroup.LayoutParams params = view.getLayoutParams();
-            int pad = Math.max(params == null ? 0 : params.width, 0) / 5;
-            view.setPadding(pad, pad, pad, pad);
-            view.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(view.getContext(), R.color.primary)));
-            view.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            view.setImageResource(R.drawable.ic_profile);
+            image.setImageDrawable(null);
+            image.setVisibility(View.GONE);
+            initials.setVisibility(View.VISIBLE);
         }
     }
 }

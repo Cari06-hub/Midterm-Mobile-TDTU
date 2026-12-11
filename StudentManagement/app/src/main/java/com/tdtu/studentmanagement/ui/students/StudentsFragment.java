@@ -16,13 +16,14 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.PopupMenu;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
 import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.chip.Chip;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.tdtu.studentmanagement.R;
@@ -83,15 +84,31 @@ public class StudentsFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        ActionBar bar = ((AppCompatActivity) requireActivity()).getSupportActionBar();
-        if (bar != null) bar.setTitle(getString(R.string.title_students));
-
         b.rvStudents.setLayoutManager(new LinearLayoutManager(requireContext()));
         b.rvStudents.setAdapter(adapter);
+        // The "Add student" button shrinks to an icon while scrolling down.
+        b.rvStudents.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView rv, int dx, int dy) {
+                if (dy > 4) b.fabAdd.shrink();
+                else if (dy < -4) b.fabAdd.extend();
+            }
+        });
 
         UiUtil.visible(b.fabAdd, Session.canEditStudents());
         b.fabAdd.setOnClickListener(v -> startActivity(StudentEditActivity.intent(requireContext(), null)));
-        b.btnFilter.setOnClickListener(v -> showFilterDialog());
+
+        // Every filter chip (and its arrow) opens the filter dialog.
+        for (Chip chip : new Chip[]{b.chipClass, b.chipFaculty, b.chipGender, b.chipGpa}) {
+            chip.setOnClickListener(v -> {
+                updateChips();
+                showFilterDialog();
+            });
+            chip.setOnCloseIconClickListener(v -> showFilterDialog());
+        }
+        b.tvSort.setOnClickListener(v -> showSortMenu());
+        b.tvSort.setText(sort.label);
+        updateChips();
         b.edtSearch.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -119,10 +136,7 @@ public class StudentsFragment extends Fragment {
             @Override
             public boolean onMenuItemSelected(@NonNull MenuItem item) {
                 int id = item.getItemId();
-                if (id == R.id.action_sort) {
-                    showSortDialog();
-                    return true;
-                } else if (id == R.id.action_import) {
+                if (id == R.id.action_import) {
                     importLauncher.launch(FileIO.IMPORT_MIME_TYPES);
                     return true;
                 } else if (id == R.id.action_export) {
@@ -166,36 +180,66 @@ public class StudentsFragment extends Fragment {
             filtered.sort((x, y) -> TextUtil.VIETNAMESE_NAME_ORDER.compare(y.getFullName(), x.getFullName()));
         }
         shownStudents = filtered;
-        adapter.submitList(shownStudents);
+        // A–Z groups only make sense when the list is sorted by name.
+        adapter.submitList(shownStudents, sort == SortOption.NAME_ASC || sort == SortOption.NAME_DESC);
 
         UiUtil.visible(b.tvEmpty, shownStudents.isEmpty() && !b.progress.isShown());
         if (allStudents.isEmpty()) {
             b.tvEmpty.setText(Session.canEditStudents()
-                    ? "No students yet.\nTap + to add one or import a file."
+                    ? "No students yet.\nTap “Add student” or import a file."
                     : "No students yet.");
         } else {
-            b.tvEmpty.setText("No students match your search.");
+            b.tvEmpty.setText("No students match your search.\nTry another keyword or clear the filters.");
         }
 
-        String summary = shownStudents.size() + "/" + allStudents.size() + " students  ·  Sort: " + sort.label;
-        if (filter.getActiveCount() > 0) summary += "  ·  " + filter.getActiveCount() + " filter(s) on";
-        b.tvSummary.setText(summary);
+        String subtitle = allStudents.size() + " students · updated in realtime";
+        if (!Session.canEditStudents()) subtitle += " · view only";
+        b.tvSubtitle.setText(subtitle);
+        int active = filter.getActiveCount();
+        b.tvSummary.setText(shownStudents.size() + (shownStudents.size() == 1 ? " result" : " results")
+                + (active > 0 ? " · " + active + " filter" + (active == 1 ? "" : "s") : ""));
+        updateChips();
     }
 
-    private void showSortDialog() {
-        SortOption[] options = SortOption.values();
-        String[] labels = new String[options.length];
-        for (int i = 0; i < options.length; i++) labels[i] = options[i].label;
+    /** Chip text shows the chosen value; a chip is highlighted while its criterion is on. */
+    private void updateChips() {
+        if (b == null) return;
+        setChip(b.chipClass, "Class", filter.className);
+        setChip(b.chipFaculty, "Faculty", filter.faculty);
+        setChip(b.chipGender, "Gender", filter.gender);
+        String gpa = "";
+        if (filter.gpaMin != null || filter.gpaMax != null) {
+            gpa = "GPA " + (filter.gpaMin == null ? "0" : UiUtil.formatGpa(filter.gpaMin))
+                    + "–" + (filter.gpaMax == null ? UiUtil.formatGpa(Student.MAX_GPA) : UiUtil.formatGpa(filter.gpaMax));
+        }
+        setChip(b.chipGpa, "GPA", gpa.isEmpty() ? "" : gpa);
+    }
 
-        new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Sort students by")
-                .setSingleChoiceItems(labels, sort.ordinal(), (dialog, which) -> {
-                    sort = options[which];
-                    dialog.dismiss();
-                    subscribe();
-                })
-                .setNegativeButton("Cancel", null)
-                .show();
+    private static void setChip(Chip chip, String name, String value) {
+        boolean on = !value.isEmpty();
+        chip.setText(on ? value : name);
+        chip.setChecked(on);
+    }
+
+    /** Popup under "Sorted by": one radio item per sort option. */
+    private void showSortMenu() {
+        PopupMenu popup = new PopupMenu(requireContext(), b.tvSort);
+        SortOption[] options = SortOption.values();
+        for (SortOption option : options) {
+            popup.getMenu().add(1, option.ordinal() + 1, option.ordinal(), option.label)
+                    .setChecked(option == sort);
+        }
+        popup.getMenu().setGroupCheckable(1, true, true);
+        popup.setOnMenuItemClickListener(item -> {
+            SortOption chosen = options[item.getItemId() - 1];
+            if (chosen != sort) {
+                sort = chosen;
+                b.tvSort.setText(sort.label);
+                subscribe();
+            }
+            return true;
+        });
+        popup.show();
     }
 
     private void showFilterDialog() {

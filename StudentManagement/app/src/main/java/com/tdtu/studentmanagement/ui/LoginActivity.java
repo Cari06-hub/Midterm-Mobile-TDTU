@@ -148,6 +148,7 @@ public class LoginActivity extends AppCompatActivity {
     private void setLoading(boolean loading) {
         UiUtil.visible(b.progress, loading);
         b.btnLogin.setEnabled(!loading);
+        b.btnLogin.setText(loading ? "" : "Login"); // the spinner sits on the button
     }
 
     private void showMessage(String title, String message) {

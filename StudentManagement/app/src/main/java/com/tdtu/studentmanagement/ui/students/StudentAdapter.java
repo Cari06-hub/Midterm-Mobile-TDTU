@@ -1,12 +1,10 @@
 package com.tdtu.studentmanagement.ui.students;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
-import androidx.recyclerview.widget.DiffUtil;
-import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.tdtu.studentmanagement.R;
@@ -15,15 +13,31 @@ import com.tdtu.studentmanagement.databinding.ItemStudentBinding;
 import com.tdtu.studentmanagement.util.TextUtil;
 import com.tdtu.studentmanagement.util.UiUtil;
 
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 import java.util.function.Consumer;
 
-public class StudentAdapter extends ListAdapter<Student, StudentAdapter.VH> {
+/**
+ * Student rows inside white groups. When the list is sorted by name the rows are split into
+ * A–Z groups by the first letter of the given name ("Nguyễn Văn An" goes under A).
+ */
+public class StudentAdapter extends RecyclerView.Adapter<StudentAdapter.VH> {
 
     private final Consumer<Student> onClick;
+    private List<Student> items = new ArrayList<>();
+    private boolean byLetter = true;
 
     public StudentAdapter(Consumer<Student> onClick) {
-        super(DIFF);
         this.onClick = onClick;
+    }
+
+    /** Replaces the list. The group shapes depend on the neighbours, so every row is redrawn. */
+    public void submitList(List<Student> list, boolean groupByLetter) {
+        items = new ArrayList<>(list);
+        byLetter = groupByLetter;
+        notifyDataSetChanged();
     }
 
     static class VH extends RecyclerView.ViewHolder {
@@ -42,16 +56,55 @@ public class StudentAdapter extends ListAdapter<Student, StudentAdapter.VH> {
     }
 
     @Override
+    public int getItemCount() {
+        return items.size();
+    }
+
+    @Override
     public void onBindViewHolder(@NonNull VH holder, int position) {
-        Student s = getItem(position);
+        Student s = items.get(position);
         ItemStudentBinding b = holder.b;
+        Context ctx = b.getRoot().getContext();
+
+        // Group header and shape
+        String key = groupKey(position);
+        boolean first = position == 0 || !key.equals(groupKey(position - 1));
+        boolean last = position == items.size() - 1 || !key.equals(groupKey(position + 1));
+        UiUtil.visible(b.header, byLetter && first);
+        b.tvLetter.setText(key);
+        b.getRoot().setPadding(b.getRoot().getPaddingLeft(), !byLetter && position == 0 ? dp(ctx, 8) : 0,
+                b.getRoot().getPaddingRight(), 0);
+        UiUtil.groupShape(b.row, b.divider, first, last);
+
         b.tvInitials.setText(TextUtil.initials(s.getFullName()));
         b.tvName.setText(s.getFullName());
         b.tvMeta.setText(joinNotBlank(s.getStudentId(), s.getClassName()));
-        b.tvFaculty.setText(s.getFaculty().trim().isEmpty() ? "—" : s.getFaculty());
+
+        // GPA number + meter, coloured by level
+        double ratio = Math.max(0, Math.min(1, s.getGpa() / Student.MAX_GPA));
         b.tvGpa.setText(UiUtil.formatGpa(s.getGpa()));
-        b.tvGpa.setTextColor(ContextCompat.getColor(b.getRoot().getContext(), gpaColor(s.getGpa())));
-        b.getRoot().setOnClickListener(v -> onClick.accept(s));
+        b.tvGpa.setTextColor(UiUtil.color(ctx, gpaTextColor(s.getGpa())));
+        ViewGroup.LayoutParams lp = b.meterFill.getLayoutParams();
+        lp.width = Math.round(dp(ctx, 44) * (float) ratio);
+        b.meterFill.setLayoutParams(lp);
+        b.meterFill.setBackgroundTintList(UiUtil.tint(ctx, gpaMeterColor(s.getGpa())));
+
+        b.content.setOnClickListener(v -> onClick.accept(s));
+    }
+
+    /** Letter of the group, or "" when the list is not grouped. */
+    private String groupKey(int position) {
+        return byLetter ? letterOf(items.get(position).getFullName()) : "";
+    }
+
+    /** First letter of the given name without accents (Đ is kept as its own letter). */
+    static String letterOf(String fullName) {
+        String given = TextUtil.givenName(fullName == null ? "" : fullName);
+        if (given.isEmpty()) return "#";
+        String first = given.substring(0, 1).toUpperCase(new Locale("vi"));
+        if (first.equals("Đ")) return first;
+        String plain = Normalizer.normalize(first, Normalizer.Form.NFD).replaceAll("\\p{M}+", "");
+        return Character.isLetter(plain.charAt(0)) ? plain : "#";
     }
 
     /** "52200001 · 22050201", skipping empty parts. */
@@ -65,23 +118,22 @@ public class StudentAdapter extends ListAdapter<Student, StudentAdapter.VH> {
         return sb.toString();
     }
 
-    /** Green for a good GPA, blue for an average one, red for a low one. */
-    static int gpaColor(double gpa) {
+    /** Green for a good GPA (≥ 80 %), mustard for an average one (≥ 50 %), rose for a low one. */
+    static int gpaTextColor(double gpa) {
         double ratio = gpa / Student.MAX_GPA;
         if (ratio >= 0.8) return R.color.success;
-        if (ratio >= 0.5) return R.color.primary;
-        return R.color.danger;
+        if (ratio >= 0.5) return R.color.mustard_ink;
+        return R.color.rose;
     }
 
-    private static final DiffUtil.ItemCallback<Student> DIFF = new DiffUtil.ItemCallback<Student>() {
-        @Override
-        public boolean areItemsTheSame(@NonNull Student a, @NonNull Student b) {
-            return a.getId().equals(b.getId());
-        }
+    static int gpaMeterColor(double gpa) {
+        double ratio = gpa / Student.MAX_GPA;
+        if (ratio >= 0.8) return R.color.success;
+        if (ratio >= 0.5) return R.color.mustard;
+        return R.color.rose;
+    }
 
-        @Override
-        public boolean areContentsTheSame(@NonNull Student a, @NonNull Student b) {
-            return a.equals(b);
-        }
-    };
+    static int dp(Context ctx, int value) {
+        return Math.round(value * ctx.getResources().getDisplayMetrics().density);
+    }
 }

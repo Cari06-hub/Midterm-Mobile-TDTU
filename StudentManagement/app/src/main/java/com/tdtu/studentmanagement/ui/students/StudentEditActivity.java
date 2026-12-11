@@ -7,6 +7,7 @@ import android.util.Patterns;
 
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.textfield.TextInputLayout;
+import com.tdtu.studentmanagement.R;
 import com.tdtu.studentmanagement.data.Session;
 import com.tdtu.studentmanagement.data.Student;
 import com.tdtu.studentmanagement.data.StudentRepository;
@@ -43,6 +44,8 @@ public class StudentEditActivity extends BaseActivity {
         setContentView(b.getRoot());
         docId = getIntent().getStringExtra(EXTRA_ID);
         setupToolbar(b.toolbar, docId == null ? "Add student" : "Edit student");
+        b.toolbar.setNavigationIcon(R.drawable.ic_close);
+        b.tilDob.setEndIconOnClickListener(v -> b.edtDob.performClick());
 
         b.ddGender.setSimpleItems(Student.GENDERS.toArray(new String[0]));
         b.tilGpa.setHint("GPA (0 – " + Student.MAX_GPA + ")");

@@ -32,6 +32,8 @@ public final class CertificateDialog {
         d.edtIssueDate.setText(DateUtil.isoToDisplay(issueIso[0]));
         d.edtExpiryDate.setText(DateUtil.isoToDisplay(expiryIso[0]));
 
+        d.tilIssueDate.setEndIconOnClickListener(v -> d.edtIssueDate.performClick());
+        d.tilExpiryDate.setEndIconOnClickListener(v -> d.edtExpiryDate.performClick());
         d.edtIssueDate.setOnClickListener(v -> DateUtil.pickDate(activity, issueIso[0], iso -> {
             issueIso[0] = iso;
             d.edtIssueDate.setText(DateUtil.isoToDisplay(iso));
