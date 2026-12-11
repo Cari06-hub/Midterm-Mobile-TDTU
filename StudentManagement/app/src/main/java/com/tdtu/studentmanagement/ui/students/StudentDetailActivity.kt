@@ -16,6 +16,8 @@ import com.tdtu.studentmanagement.data.Certificate
 import com.tdtu.studentmanagement.data.Session
 import com.tdtu.studentmanagement.data.Student
 import com.tdtu.studentmanagement.data.StudentRepository
+import com.tdtu.studentmanagement.data.UserRepository
+import com.tdtu.studentmanagement.data.UserStatus
 import com.tdtu.studentmanagement.databinding.ActivityStudentDetailBinding
 import com.tdtu.studentmanagement.databinding.ItemInfoRowBinding
 import com.tdtu.studentmanagement.ui.BaseActivity
@@ -49,8 +51,10 @@ class StudentDetailActivity : BaseActivity() {
 
     private var studentListener: ListenerRegistration? = null
     private var certListener: ListenerRegistration? = null
+    private var userListener: ListenerRegistration? = null
 
     private val canEdit get() = Session.canEditStudents
+    private var shownCanEdit = false
 
     private val certAdapter by lazy {
         CertificateAdapter(canEdit, onEdit = { editCertificate(it) }, onDelete = { confirmDeleteCertificate(it) })
@@ -83,8 +87,20 @@ class StudentDetailActivity : BaseActivity() {
 
         b.rvCertificates.layoutManager = LinearLayoutManager(this)
         b.rvCertificates.adapter = certAdapter
+        shownCanEdit = canEdit
         b.btnAddCert.visible(canEdit)
         b.btnAddCert.setOnClickListener { addCertificate() }
+
+        // Realtime: if the admin changes this user's role while the screen is open, show or hide
+        // the edit buttons immediately. (Locked or deleted accounts are signed out by MainActivity.)
+        Session.currentUser?.uid?.let { uid ->
+            userListener = UserRepository.listenUser(uid, { u ->
+                if (u != null && u.status == UserStatus.NORMAL) {
+                    Session.currentUser = u
+                    refreshPermissions()
+                }
+            }, { /* the listener stops when signed out */ })
+        }
 
         // Realtime: changes made on another device appear here immediately.
         studentListener = StudentRepository.listenStudent(docId, { s ->
@@ -131,6 +147,16 @@ class StudentDetailActivity : BaseActivity() {
         val row = ItemInfoRowBinding.inflate(layoutInflater, b.infoContainer, true)
         row.tvLabel.text = label
         row.tvValue.text = value.ifBlank { "—" }
+    }
+
+    /** Updates the menu, the add button and the certificate buttons to the current role. */
+    private fun refreshPermissions() {
+        val editable = canEdit
+        if (editable == shownCanEdit) return
+        shownCanEdit = editable
+        b.btnAddCert.visible(editable)
+        certAdapter.canEdit = editable
+        invalidateOptionsMenu()
     }
 
     // ------------------------------------------------------------------ menu
@@ -286,6 +312,7 @@ class StudentDetailActivity : BaseActivity() {
     override fun onDestroy() {
         studentListener?.remove()
         certListener?.remove()
+        userListener?.remove()
         super.onDestroy()
     }
 }

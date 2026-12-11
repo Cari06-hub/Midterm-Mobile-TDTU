@@ -52,7 +52,6 @@ fun TextView.showStatus(status: String) {
 }
 
 object TextUtil {
-    /** Lower case, no Vietnamese accents: "Nguyễn Đức" -> "nguyen duc". Used for searching. */
     /** Vietnamese alphabet order: a < ă < â < b ... d < đ ... (accents taken into account). */
     private val viCollator: Collator =
         Collator.getInstance(Locale.forLanguageTag("vi-VN")).apply { strength = Collator.SECONDARY }
@@ -65,6 +64,8 @@ object TextUtil {
         val byGiven = viCollator.compare(givenName(a), givenName(b))
         if (byGiven != 0) byGiven else viCollator.compare(a.trim(), b.trim())
     }
+
+    /** Lower case, no Vietnamese accents: "Nguyễn Đức" -> "nguyen duc". Used for searching. */
     fun normalize(s: String): String =
         Normalizer.normalize(s, Normalizer.Form.NFD)
             .replace(Regex("\\p{M}+"), "")
