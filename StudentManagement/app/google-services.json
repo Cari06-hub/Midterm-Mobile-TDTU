@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "915886777558",
+    "project_id": "studentmanagement-9d8d5",
+    "storage_bucket": "studentmanagement-9d8d5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:915886777558:android:902581b4acb6b11f6fd577",
+        "android_client_info": {
+          "package_name": "com.tdtu.studentmanagement"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCK3mAffDRqcly_6yOdxY1FEoyKwebknvo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

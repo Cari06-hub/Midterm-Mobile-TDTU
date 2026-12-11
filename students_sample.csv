@@ -1,0 +1,11 @@
+StudentID,FullName,DOB,Gender,Email,Phone,Class,Faculty,GPA,Address
+52200001,Nguyễn Văn An,2004-03-15,Male,an.nguyen@student.tdtu.edu.vn,0901234561,22050201,Information Technology,3.45,"District 7, Ho Chi Minh City"
+52200002,Trần Thị Bình,2004-07-22,Female,binh.tran@student.tdtu.edu.vn,0901234562,22050201,Information Technology,3.82,"District 1, Ho Chi Minh City"
+52200003,Lê Hoàng Cường,2003-11-05,Male,cuong.le@student.tdtu.edu.vn,0901234563,22050202,Information Technology,2.95,"Thu Duc City, Ho Chi Minh City"
+52200004,Phạm Minh Duyên,2004-01-30,Female,duyen.pham@student.tdtu.edu.vn,0901234564,22050202,Information Technology,3.10,"Binh Thanh District, Ho Chi Minh City"
+52200005,Hoàng Gia Huy,2004-09-12,Male,huy.hoang@student.tdtu.edu.vn,0901234565,22050203,Software Engineering,3.67,"Go Vap District, Ho Chi Minh City"
+52200006,Võ Ngọc Lan,2004-05-08,Female,lan.vo@student.tdtu.edu.vn,0901234566,22050203,Software Engineering,3.91,"District 10, Ho Chi Minh City"
+52200007,Đặng Quốc Minh,2003-12-19,Male,minh.dang@student.tdtu.edu.vn,0901234567,22050204,Software Engineering,2.48,"Tan Binh District, Ho Chi Minh City"
+52200008,Bùi Thanh Ngân,2004-02-25,Female,ngan.bui@student.tdtu.edu.vn,0901234568,22050204,Computer Networks,3.25,"Nha Be District, Ho Chi Minh City"
+52200009,Đỗ Đức Phúc,2004-08-03,Male,phuc.do@student.tdtu.edu.vn,0901234569,22050205,Computer Networks,1.95,"District 4, Ho Chi Minh City"
+52200010,Ngô Thu Quỳnh,2004-10-27,Female,quynh.ngo@student.tdtu.edu.vn,0901234570,22050205,Computer Networks,3.58,"Phu Nhuan District, Ho Chi Minh City"
