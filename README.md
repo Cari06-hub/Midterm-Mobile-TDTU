@@ -1,6 +1,6 @@
 # Student Manager — Ứng dụng quản lý thông tin sinh viên thời gian thực (Firebase Firestore)
 
-Ứng dụng Android (Kotlin) cho môn **503074 – Phát triển ứng dụng di động**, Trường Đại học Tôn Đức Thắng.
+Ứng dụng Android (Java) cho môn **503074 – Phát triển ứng dụng di động**, Trường Đại học Tôn Đức Thắng.
 Toàn bộ dữ liệu được lưu trên **Cloud Firestore** và mọi danh sách đều cập nhật **thời gian thực** (`addSnapshotListener`).
 
 ## Thành viên nhóm
@@ -118,15 +118,21 @@ students/{id}                    studentId, fullName, dob, gender, email, phone,
 - **Sắp xếp:** MSSV, GPA, ngày sinh và "mới thêm" dùng `orderBy()` của Firestore. Riêng tên được sắp xếp lại trên
   thiết bị theo **thứ tự tiếng Việt** (theo tên trước, rồi họ và tên đệm; theo bảng chữ cái a < ă < â < … < đ …),
   vì Firestore so sánh chuỗi theo mã ký tự.
-- **File Excel** được đọc và ghi bằng một bộ xử lý Office Open XML tự viết (`util/XlsxUtil.kt`)
+- **File Excel** được đọc và ghi bằng một bộ xử lý Office Open XML tự viết (`util/XlsxUtil.java`)
   thay vì thư viện Apache POI, vốn làm ứng dụng nặng thêm khoảng 10 MB.
+- **Bất đồng bộ:** mọi thao tác với Firebase trả về `Task`, màn hình nhận kết quả bằng `addOnSuccessListener` /
+  `addOnFailureListener` (chạy trên main thread). Các thao tác nhiều bước (đăng nhập, import, xoá kèm dữ liệu con)
+  và việc đọc/ghi file chạy trên luồng nền qua `util/Background.java`, rồi cũng trả về một `Task`.
 
 ## Cấu trúc mã nguồn
 
 ```
 app/src/main/java/com/tdtu/studentmanagement/
-├── data/      Models.kt, Session.kt, UserRepository.kt, StudentRepository.kt
-├── util/      Utils.kt, ImageUtil.kt, CsvUtil.kt, XlsxUtil.kt, FileIO.kt, DataMapper.kt
+├── data/      AppUser, Student, Certificate, LoginRecord, Roles, UserStatus, Session,
+│              SortOption, StudentFilter, ImportSummary, LoginException,
+│              UserRepository, StudentRepository
+├── util/      Background, UiUtil, TextUtil, DateUtil, ImageUtil, FileIO, FileFormat,
+│              CsvUtil, XlsxUtil, StudentIO, CertificateIO, ParseResult, TableIndex
 └── ui/        BaseActivity, LoginActivity, MainActivity
     ├── students/  StudentsFragment, StudentAdapter, StudentEditActivity,
     │              StudentDetailActivity, CertificateAdapter, CertificateDialog
