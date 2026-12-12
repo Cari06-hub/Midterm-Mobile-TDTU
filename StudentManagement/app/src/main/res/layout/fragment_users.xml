@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Users (admin only): All / Normal / Locked, grouped by role. -->
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/surface_bg">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -10,15 +13,39 @@
         android:orientation="vertical">
 
         <TextView
+            style="@style/PageTitle"
+            android:text="@string/title_users" />
+
+        <TextView
             android:id="@+id/tvSummary"
+            style="@style/PageSubtitle"
+            tools:text="6 accounts · 2 locked" />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/segStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingStart="16dp"
-            android:paddingTop="12dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="4dp"
-            android:textColor="@color/text_secondary"
-            android:textSize="13sp" />
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="16dp"
+            app:checkedButton="@id/segAll"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/segAll"
+                style="@style/Widget.App.Segment"
+                android:text="All" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/segNormal"
+                style="@style/Widget.App.Segment"
+                android:text="Normal" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/segLocked"
+                style="@style/Widget.App.Segment"
+                android:text="Locked" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -30,34 +57,28 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:paddingBottom="88dp" />
+                android:paddingBottom="96dp" />
 
             <TextView
                 android:id="@+id/tvEmpty"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:padding="24dp"
-                android:text="No users yet."
-                android:textColor="@color/text_secondary"
-                android:visibility="gone" />
+                style="@style/EmptyState"
+                android:text="No users yet." />
 
-            <ProgressBar
+            <com.google.android.material.progressindicator.CircularProgressIndicator
                 android:id="@+id/progress"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center" />
+                android:layout_gravity="center"
+                android:indeterminate="true" />
         </FrameLayout>
     </LinearLayout>
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fabAdd"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="16dp"
-        android:contentDescription="Add user"
-        app:backgroundTint="@color/primary"
-        app:srcCompat="@drawable/ic_add"
-        app:tint="@color/white" />
+        android:text="Add user"
+        app:icon="@drawable/ic_person_add" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

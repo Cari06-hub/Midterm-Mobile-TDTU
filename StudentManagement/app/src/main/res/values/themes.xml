@@ -1,80 +1,275 @@
 <resources>
 
-    <style name="Theme.StudentManagement" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorPrimaryContainer">@color/primary_container</item>
-        <item name="colorOnPrimaryContainer">@color/primary_dark</item>
-        <item name="colorSecondary">@color/accent</item>
-        <item name="colorOnSecondary">@color/white</item>
-        <item name="colorSecondaryContainer">@color/primary_container</item>
-        <item name="colorOnSecondaryContainer">@color/primary_dark</item>
-        <item name="android:colorBackground">@color/bg</item>
-        <item name="colorSurface">@color/white</item>
-        <item name="android:statusBarColor">@color/primary_dark</item>
-        <item name="android:windowLightStatusBar">false</item>
+    <!--
+        "Ledger" theme: flat cream surfaces with 1dp borders, Lora headings,
+        Be Vietnam Pro body text, green only for actions and selection.
+    -->
+    <style name="Base.Theme.StudentManagement" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">@color/text_on_brand</item>
+        <item name="colorPrimaryContainer">@color/brand_soft</item>
+        <item name="colorOnPrimaryContainer">@color/brand_deep</item>
+        <item name="colorSecondary">@color/brand_primary</item>
+        <item name="colorOnSecondary">@color/text_on_brand</item>
+        <item name="colorSecondaryContainer">@color/brand_soft</item>
+        <item name="colorOnSecondaryContainer">@color/brand_deep</item>
+        <item name="colorTertiary">@color/mustard_ink</item>
+        <item name="colorTertiaryContainer">@color/mustard_soft</item>
+        <item name="colorOnTertiaryContainer">@color/mustard_ink</item>
+        <item name="colorError">@color/rose</item>
+        <item name="colorErrorContainer">@color/rose_soft</item>
+
+        <item name="android:colorBackground">@color/surface_bg</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+        <item name="colorSurface">@color/surface_bg</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceContainerLowest">@color/surface_card</item>
+        <item name="colorSurfaceContainerLow">@color/surface_card</item>
+        <item name="colorSurfaceContainer">@color/surface_card</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_card</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_input</item>
+        <item name="colorOutline">@color/border_strong</item>
+        <item name="colorOutlineVariant">@color/border_divider</item>
+
+        <item name="android:statusBarColor">@color/surface_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/surface_card</item>
+
+        <!-- Fonts: set through text appearances only. A theme-wide fontFamily would override
+             every textAppearance, so Lora headings and semibold weights would be lost. -->
+        <item name="android:textAppearance">@style/TextAppearance.App.Body14</item>
+        <item name="android:textAppearanceSmall">@style/TextAppearance.App.Body14</item>
+        <item name="android:textAppearanceMedium">@style/TextAppearance.App.Body</item>
+        <item name="android:textAppearanceLarge">@style/TextAppearance.App.Headline</item>
+        <item name="android:textAppearanceListItem">@style/TextAppearance.App.Body</item>
+        <item name="android:textAppearanceListItemSmall">@style/TextAppearance.App.Body</item>
+        <item name="textAppearanceListItem">@style/TextAppearance.App.Body</item>
+        <item name="textAppearanceListItemSmall">@style/TextAppearance.App.Body</item>
+        <item name="textAppearanceLargePopupMenu">@style/TextAppearance.App.Body</item>
+        <item name="textAppearanceSmallPopupMenu">@style/TextAppearance.App.Body14</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.App.Display</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.App.Display</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.App.Headline</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.App.Headline</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.App.Headline</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.App.Title</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.App.Label</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.App.Body</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.App.Body14</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.App.Caption</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.App.Label</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.App.CaptionMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.App.CaptionMedium</item>
+
+        <!-- Shapes: 8 chips/menus · 10 buttons/fields · 12 groups · 16 dialogs/FAB -->
+        <item name="shapeAppearanceCornerExtraSmall">@style/ShapeAppearance.App.Corner8</item>
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.App.Corner8</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.App.Corner12</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.App.Corner16</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.App.Corner16</item>
+
+        <!-- Widgets -->
+        <item name="materialButtonStyle">@style/Widget.App.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.App.Button.Outlined</item>
+        <item name="borderlessButtonStyle">@style/Widget.App.Button.Text</item>
+        <item name="textInputStyle">@style/Widget.App.TextField</item>
+        <item name="bottomNavigationStyle">@style/Widget.App.BottomNavigation</item>
+        <item name="extendedFloatingActionButtonStyle">@style/Widget.App.ExtendedFab</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.Dialog</item>
+        <item name="materialCardViewStyle">@style/Widget.App.Card</item>
     </style>
 
-    <!-- Toolbar used on every screen -->
+    <style name="Theme.StudentManagement" parent="Base.Theme.StudentManagement" />
+
+    <!-- Toolbars sit on the cream page: dark title and icons, no colored bar. -->
+    <style name="ThemeOverlay.App.Toolbar" parent="ThemeOverlay.Material3.Light">
+        <item name="colorControlNormal">@color/text_primary</item>
+        <item name="actionMenuTextColor">@color/brand_primary</item>
+        <item name="android:actionMenuTextColor">@color/brand_primary</item>
+    </style>
+
     <style name="AppToolbar" parent="Widget.Material3.Toolbar">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">?attr/actionBarSize</item>
-        <item name="android:background">@color/primary</item>
-        <item name="titleTextColor">@color/white</item>
-        <item name="subtitleTextColor">#D9FFFFFF</item>
-        <item name="navigationIconTint">@color/white</item>
-        <item name="popupTheme">@style/ThemeOverlay.Material3.Light</item>   <!-- THÊM DÒNG NÀY -->
+        <item name="android:layout_height">56dp</item>
+        <item name="android:background">@color/surface_bg</item>
+        <item name="android:theme">@style/ThemeOverlay.App.Toolbar</item>
+        <item name="titleTextAppearance">@style/TextAppearance.App.Headline</item>
+        <item name="titleTextColor">@color/text_primary</item>
+        <item name="subtitleTextAppearance">@style/TextAppearance.App.Caption</item>
+        <item name="subtitleTextColor">@color/text_secondary</item>
+        <item name="navigationIconTint">@color/text_primary</item>
+        <item name="popupTheme">@style/ThemeOverlay.Material3.Light</item>
     </style>
 
-    <!-- Text input fields in forms -->
-    <style name="FormField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+    <style name="ThemeOverlay.App.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurfaceContainerHigh">@color/surface_card</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.App.Corner16</item>
+        <item name="colorPrimary">@color/brand_primary</item>
+    </style>
+
+    <!-- Buttons: 44dp, radius 10 -->
+    <style name="Widget.App.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">10dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.App.Label</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Widget.App.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">10dp</item>
+        <item name="strokeColor">@color/border_strong</item>
+        <item name="android:textColor">@color/brand_primary</item>
+        <item name="iconTint">@color/brand_primary</item>
+        <item name="android:textAppearance">@style/TextAppearance.App.Label</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Widget.App.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="cornerRadius">10dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.App.Label</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Segmented control (MaterialButtonToggleGroup children) -->
+    <style name="Widget.App.Segment" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="cornerRadius">10dp</item>
+        <item name="backgroundTint">@color/segment_bg</item>
+        <item name="android:textColor">@color/segment_text</item>
+        <item name="strokeColor">@color/border_strong</item>
+        <item name="android:textAppearance">@style/TextAppearance.App.Label</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Outlined text fields: radius 10, 1dp border, 2dp green when focused -->
+    <style name="Widget.App.TextField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">10dp</item>
+        <item name="boxCornerRadiusTopEnd">10dp</item>
+        <item name="boxCornerRadiusBottomStart">10dp</item>
+        <item name="boxCornerRadiusBottomEnd">10dp</item>
+        <item name="boxStrokeColor">@color/text_field_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxStrokeErrorColor">@color/rose</item>
+        <item name="hintTextColor">@color/brand_primary</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
+        <item name="endIconTint">@color/text_secondary</item>
+        <item name="startIconTint">@color/text_secondary</item>
+    </style>
+
+    <style name="Widget.App.TextField.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">10dp</item>
+        <item name="boxCornerRadiusTopEnd">10dp</item>
+        <item name="boxCornerRadiusBottomStart">10dp</item>
+        <item name="boxCornerRadiusBottomEnd">10dp</item>
+        <item name="boxStrokeColor">@color/text_field_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxStrokeErrorColor">@color/rose</item>
+        <item name="hintTextColor">@color/brand_primary</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
+        <item name="endIconTint">@color/text_secondary</item>
+    </style>
+
+    <!-- Search box: white, radius 12 -->
+    <style name="Widget.App.TextField.Search" parent="Widget.Material3.TextInputLayout.OutlinedBox.Dense">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxBackgroundColor">@color/surface_card</item>
+        <item name="boxBackgroundMode">outline</item>
+        <item name="boxStrokeColor">@color/text_field_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintEnabled">false</item>
+        <item name="startIconTint">@color/text_secondary</item>
+        <item name="endIconTint">@color/text_secondary</item>
+    </style>
+
+    <style name="FormField" parent="Widget.App.TextField">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginBottom">12dp</item>
+        <item name="android:layout_marginBottom">14dp</item>
     </style>
 
-    <style name="FormDropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+    <style name="FormDropdown" parent="Widget.App.TextField.Dropdown">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginBottom">12dp</item>
+        <item name="android:layout_marginBottom">14dp</item>
     </style>
 
-    <!-- Card used for list items -->
-    <style name="ListCard" parent="Widget.Material3.CardView.Outlined">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">12dp</item>
-        <item name="android:layout_marginEnd">12dp</item>
-        <item name="android:layout_marginTop">6dp</item>
-        <item name="android:layout_marginBottom">6dp</item>
-        <item name="cardCornerRadius">16dp</item>
-        <item name="cardBackgroundColor">@color/white</item>
-        <item name="strokeColor">@color/card_stroke</item>
+    <!-- Flat card: white, radius 12, 1dp border, no shadow -->
+    <style name="Widget.App.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardCornerRadius">12dp</item>
+        <item name="cardBackgroundColor">@color/surface_card</item>
+        <item name="strokeColor">@color/border_divider</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardElevation">0dp</item>
     </style>
 
-    <!-- Small coloured label (role, status, result) -->
-    <style name="Chip.Label" parent="">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:background">@drawable/bg_chip</item>
-        <item name="android:paddingStart">10dp</item>
-        <item name="android:paddingEnd">10dp</item>
-        <item name="android:paddingTop">3dp</item>
-        <item name="android:paddingBottom">3dp</item>
-        <item name="android:textColor">@color/white</item>
-        <item name="android:textSize">12sp</item>
-        <item name="android:textStyle">bold</item>
+    <!-- Filter chips: 32dp, radius 8, dropdown arrow at the end -->
+    <style name="Widget.App.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="chipStrokeColor">@color/chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipCornerRadius">8dp</item>
+        <item name="chipMinHeight">32dp</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textAppearance">@style/TextAppearance.App.BodySmall</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="closeIcon">@drawable/ic_dropdown</item>
+        <item name="closeIconVisible">true</item>
+        <item name="closeIconTint">@color/chip_icon</item>
+        <item name="closeIconSize">18dp</item>
     </style>
 
-    <style name="SectionTitle" parent="">
-        <item name="android:textSize">16sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/text_primary</item>
+    <!-- Bottom navigation: white, soft-green active indicator -->
+    <style name="Widget.App.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/surface_card</item>
+        <item name="itemIconTint">@color/nav_item</item>
+        <item name="itemTextColor">@color/nav_label</item>
+        <item name="itemActiveIndicatorStyle">@style/App.NavIndicator</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.App.NavActive</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.App.CaptionMedium</item>
+        <item name="labelVisibilityMode">labeled</item>
     </style>
 
-    <style name="ShapeCircle" parent="">
+    <style name="App.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/brand_soft</item>
+    </style>
+
+    <!-- Extended FAB: 56dp, radius 16 -->
+    <style name="Widget.App.ExtendedFab" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
+        <item name="backgroundTint">@color/brand_primary</item>
+        <item name="android:textColor">@color/text_on_brand</item>
+        <item name="iconTint">@color/text_on_brand</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.App.Corner16</item>
+        <item name="android:textAppearance">@style/TextAppearance.App.Label</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Shapes -->
+    <style name="ShapeAppearance.App.Corner8" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">50%</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Corner12" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Corner16" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Avatar20" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
     </style>
 
 </resources>

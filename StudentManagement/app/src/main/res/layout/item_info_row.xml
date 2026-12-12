@@ -1,25 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One row in a white group: "Label   Value" or "(icon)  Value". -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:paddingTop="8dp"
-    android:paddingBottom="8dp">
+    android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/tvLabel"
-        android:layout_width="120dp"
-        android:layout_height="wrap_content"
-        android:textColor="@color/text_secondary"
-        android:textSize="14sp" />
+    <View
+        android:id="@+id/topDivider"
+        style="@style/InsetDivider"
+        android:layout_marginHorizontal="16dp" />
 
-    <TextView
-        android:id="@+id/tvValue"
-        android:layout_width="0dp"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:textColor="@color/text_primary"
-        android:textIsSelectable="true"
-        android:textSize="14sp"
-        android:textStyle="bold" />
+        android:gravity="center_vertical"
+        android:minHeight="50dp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp">
+
+        <ImageView
+            android:id="@+id/imgIcon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginEnd="14dp"
+            android:importantForAccessibility="no"
+            android:visibility="gone"
+            app:tint="@color/text_secondary" />
+
+        <TextView
+            android:id="@+id/tvLabel"
+            style="@style/FieldLabel"
+            tools:text="Date of birth" />
+
+        <TextView
+            android:id="@+id/tvValue"
+            style="@style/Text.BodyMedium"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:textIsSelectable="true"
+            tools:text="15/03/2004 · 22 years" />
+    </LinearLayout>
 </LinearLayout>

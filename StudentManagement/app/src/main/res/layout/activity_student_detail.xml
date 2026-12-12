@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Student details: ID card, information, contact and certificates. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+    android:background="@color/surface_bg"
     android:orientation="vertical">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
-        style="@style/AppToolbar"
-        android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar" />
+        style="@style/AppToolbar" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -20,129 +21,225 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="24dp">
+            android:paddingHorizontal="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="32dp">
 
-            <!-- Header -->
-            <LinearLayout
+            <!-- ============================ ID card -->
+            <FrameLayout
+                android:id="@+id/idCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/primary"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="20dp"
-                android:paddingTop="8dp"
-                android:paddingEnd="20dp"
-                android:paddingBottom="24dp">
+                android:background="@drawable/bg_id_card">
 
-                <TextView
-                    android:id="@+id/tvInitials"
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
+                <!-- decoration -->
+                <View
+                    android:layout_width="150dp"
+                    android:layout_height="150dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="-40dp"
+                    android:layout_marginEnd="-50dp"
                     android:background="@drawable/bg_circle"
-                    android:backgroundTint="@color/white"
-                    android:gravity="center"
-                    android:textColor="@color/primary"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+                    android:backgroundTint="@color/on_brand_12" />
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                <View
+                    android:layout_width="110dp"
+                    android:layout_height="110dp"
+                    android:layout_gravity="bottom|end"
+                    android:layout_marginEnd="-40dp"
+                    android:layout_marginBottom="-60dp"
+                    android:background="@drawable/bg_ring" />
 
-                    <TextView
-                        android:id="@+id/tvName"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/white"
-                        android:textSize="20sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvSubtitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:textColor="#D9FFFFFF"
-                        android:textSize="14sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tvGpaBig"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/white"
-                        android:textSize="24sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="GPA"
-                        android:textColor="#D9FFFFFF"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Information -->
-            <com.google.android.material.card.MaterialCardView
-                style="@style/ListCard"
-                android:layout_marginTop="12dp">
+                <!-- mustard stripe -->
+                <View
+                    android:layout_width="6dp"
+                    android:layout_height="match_parent"
+                    android:background="@color/mustard" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <TextView
-                        style="@style/SectionTitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="4dp"
-                        android:text="Student information" />
+                    android:paddingStart="26dp"
+                    android:paddingTop="20dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="20dp">
 
                     <LinearLayout
-                        android:id="@+id/infoContainer"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-            <!-- Certificates -->
+                        <TextView
+                            android:id="@+id/tvInitials"
+                            style="@style/AvatarInitials"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:backgroundTint="@color/mustard_soft"
+                            android:textAppearance="@style/TextAppearance.App.Headline"
+                            android:textColor="@color/brand_deep"
+                            tools:text="NA" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/Text.Overline"
+                                android:text="Student record"
+                                android:textColor="@color/mustard" />
+
+                            <TextView
+                                android:id="@+id/tvName"
+                                style="@style/Text.Headline"
+                                android:layout_marginTop="2dp"
+                                android:textColor="@color/text_on_brand"
+                                tools:text="Nguyễn Văn An" />
+
+                            <TextView
+                                android:id="@+id/tvSubtitle"
+                                style="@style/Text.BodySmall"
+                                android:textColor="@color/text_on_brand_muted"
+                                tools:text="52200001" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="16dp"
+                        android:background="@color/on_brand_12" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/Text.Overline"
+                                android:text="Class"
+                                android:textColor="@color/text_on_brand_muted" />
+
+                            <TextView
+                                android:id="@+id/tvCardClass"
+                                style="@style/Text.Label"
+                                android:layout_marginTop="2dp"
+                                android:textColor="@color/text_on_brand"
+                                tools:text="22050201" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="8dp"
+                            android:layout_weight="1.4"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/Text.Overline"
+                                android:text="Faculty"
+                                android:textColor="@color/text_on_brand_muted" />
+
+                            <TextView
+                                android:id="@+id/tvCardFaculty"
+                                style="@style/Text.Label"
+                                android:layout_marginTop="2dp"
+                                android:textColor="@color/text_on_brand"
+                                tools:text="Information Technology" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/Text.Overline"
+                                android:text="GPA"
+                                android:textColor="@color/text_on_brand_muted" />
+
+                            <TextView
+                                android:id="@+id/tvGpaBig"
+                                style="@style/Text.Label"
+                                android:layout_marginTop="2dp"
+                                android:textColor="@color/mustard"
+                                tools:text="3.45" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- ============================ Student information -->
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="16dp"
-                android:paddingEnd="12dp">
+                style="@style/SectionHeader"
+                android:paddingTop="24dp">
+
+                <TextView
+                    style="@style/Text.Index"
+                    android:text="Student information" />
+
+                <View style="@style/Rule" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/infoContainer"
+                style="@style/Group" />
+
+            <!-- ============================ Contact -->
+            <LinearLayout
+                style="@style/SectionHeader"
+                android:paddingTop="24dp">
+
+                <TextView
+                    style="@style/Text.Index"
+                    android:text="Contact" />
+
+                <View style="@style/Rule" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/contactContainer"
+                style="@style/Group" />
+
+            <!-- ============================ Certificates -->
+            <LinearLayout
+                style="@style/SectionHeader"
+                android:paddingTop="20dp"
+                android:paddingBottom="4dp">
+
+                <TextView
+                    style="@style/Text.Index"
+                    android:text="Certificates" />
 
                 <TextView
                     android:id="@+id/tvCertCount"
-                    style="@style/SectionTitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Certificates" />
+                    style="@style/Text.Caption"
+                    android:layout_marginStart="8dp"
+                    tools:text="3" />
+
+                <View style="@style/Rule" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAddCert"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="@style/Widget.App.Button.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
                     android:text="Add"
-                    app:icon="@drawable/ic_add" />
+                    app:icon="@drawable/ic_add"
+                    app:iconSize="18dp" />
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
@@ -154,11 +251,12 @@
 
             <TextView
                 android:id="@+id/tvCertEmpty"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/Group"
+                android:layout_marginTop="4dp"
                 android:gravity="center"
                 android:padding="24dp"
                 android:text="No certificates yet."
+                android:textAppearance="@style/TextAppearance.App.Body14"
                 android:textColor="@color/text_secondary"
                 android:visibility="gone" />
         </LinearLayout>

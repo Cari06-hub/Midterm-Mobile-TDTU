@@ -1,122 +1,236 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- My profile: picture, name, role; account details; actions; log out. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:background="@color/surface_bg">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingBottom="24dp">
+        android:paddingBottom="32dp">
 
-        <!-- Header with avatar -->
+        <TextView
+            style="@style/PageTitle"
+            android:text="@string/title_profile" />
+
+        <!-- Picture + name -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_login"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:paddingTop="24dp"
-            android:paddingBottom="24dp">
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <FrameLayout
-                android:layout_width="124dp"
-                android:layout_height="124dp">
+                android:layout_width="78dp"
+                android:layout_height="78dp">
+
+                <TextView
+                    android:id="@+id/tvInitials"
+                    style="@style/AvatarInitials"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:background="@drawable/bg_avatar_lg"
+                    android:textAppearance="@style/TextAppearance.App.Headline"
+                    android:textColor="@color/brand_deep"
+                    tools:text="A" />
 
                 <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/imgAvatar"
-                    android:layout_width="120dp"
-                    android:layout_height="120dp"
-                    android:layout_gravity="center"
-                    android:background="@color/primary_container"
-                    android:scaleType="centerCrop"
-                    app:shapeAppearanceOverlay="@style/ShapeCircle"
-                    app:strokeColor="@color/white"
-                    app:strokeWidth="3dp" />
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:contentDescription="Profile picture"
+                    android:visibility="gone"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Avatar20" />
 
-                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                <ImageView
                     android:id="@+id/fabCamera"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="bottom|end"
+                    android:background="@drawable/bg_camera_badge"
+                    android:contentDescription="Change profile picture"
+                    android:padding="6dp"
+                    app:srcCompat="@drawable/ic_camera"
+                    app:tint="@color/white" />
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/progress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="bottom|end"
-                    android:contentDescription="Change profile picture"
-                    app:backgroundTint="@color/white"
-                    app:fabSize="mini"
-                    app:srcCompat="@drawable/ic_camera"
-                    app:tint="@color/primary" />
+                    android:layout_gravity="center"
+                    android:indeterminate="true"
+                    android:visibility="gone"
+                    app:indicatorSize="32dp" />
             </FrameLayout>
 
-            <TextView
-                android:id="@+id/tvName"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:textColor="@color/white"
-                android:textSize="22sp"
-                android:textStyle="bold" />
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/tvRole"
-                style="@style/Chip.Label"
-                android:layout_marginTop="6dp" />
+                <TextView
+                    android:id="@+id/tvName"
+                    style="@style/Text.Headline"
+                    android:textColor="@color/brand_deep"
+                    tools:text="Administrator" />
 
-            <ProgressBar
-                android:id="@+id/progress"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:indeterminateTint="@color/white"
-                android:visibility="gone" />
+                <TextView
+                    android:id="@+id/tvEmail"
+                    style="@style/Text.BodySmall"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    tools:text="admin@studentapp.com" />
+
+                <TextView
+                    android:id="@+id/tvRole"
+                    style="@style/Badge"
+                    android:layout_marginTop="6dp"
+                    tools:text="Admin" />
+            </LinearLayout>
         </LinearLayout>
 
-        <!-- Information -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/ListCard"
-            android:layout_marginTop="16dp">
+        <!-- Employee: view-only note -->
+        <TextView
+            android:id="@+id/tvViewOnly"
+            style="@style/Note"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="16dp"
+            android:text="You can view students and their certificates but cannot change them. You can still change your own profile picture."
+            android:visibility="gone" />
+
+        <!-- Account -->
+        <LinearLayout
+            style="@style/SectionHeader"
+            android:layout_marginHorizontal="20dp"
+            android:paddingTop="24dp">
+
+            <TextView
+                style="@style/Text.Index"
+                android:text="Account" />
+
+            <View style="@style/Rule" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/infoContainer"
+            style="@style/Group"
+            android:layout_marginHorizontal="20dp" />
+
+        <!-- Actions -->
+        <LinearLayout
+            style="@style/Group"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="20dp">
 
             <LinearLayout
-                android:id="@+id/infoContainer"
+                android:id="@+id/btnChangeAvatar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp" />
-        </com.google.android.material.card.MaterialCardView>
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="56dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnChangeAvatar"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="16dp"
-            android:text="Change profile picture"
-            app:icon="@drawable/ic_camera" />
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/ic_camera"
+                    app:tint="@color/text_secondary" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnHistory"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginEnd="16dp"
-            android:text="My login history"
-            app:icon="@drawable/ic_history" />
+                <TextView
+                    style="@style/Text.BodyMedium"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:text="Change profile picture" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnLogout"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginEnd="16dp"
-            android:text="Log out"
-            android:textColor="@color/danger"
-            app:strokeColor="@color/danger" />
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/ic_chevron"
+                    app:tint="@color/text_secondary" />
+            </LinearLayout>
+
+            <View
+                style="@style/InsetDivider"
+                android:layout_marginStart="54dp"
+                android:layout_marginEnd="16dp" />
+
+            <LinearLayout
+                android:id="@+id/btnHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="56dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/ic_history"
+                    app:tint="@color/text_secondary" />
+
+                <TextView
+                    style="@style/Text.BodyMedium"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:text="My login history" />
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/ic_chevron"
+                    app:tint="@color/text_secondary" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Group"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="20dp">
+
+            <LinearLayout
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="56dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/ic_logout"
+                    app:tint="@color/rose" />
+
+                <TextView
+                    style="@style/Text.BodyMedium"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:text="Log out"
+                    android:textColor="@color/rose" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>
