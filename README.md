@@ -16,7 +16,12 @@ Toàn bộ dữ liệu được lưu trên **Cloud Firestore** và mọi danh s�
 - [`docs/Report_midterm_mobile.docx`](docs/Report_midterm_mobile.docx): bản Word để chỉnh sửa.
 - [`docs/Report_midterm_mobile.pdf`](docs/Report_midterm_mobile.pdf): bản PDF để xem nhanh.
 
-Trước khi nộp, cần điền tên giảng viên hướng dẫn ở trang bìa phụ và chèn ảnh Hình 4.7. Hai chỗ này đang được tô vàng. Sau khi sửa trong Word, nhấn chuột phải vào Mục lục và chọn **Update Field** để cập nhật lại số trang.
+Báo cáo dùng mẫu Template_VN của khoa. Các trang trước Mục lục (bìa, bìa phụ, Lời cảm ơn, Lời cam đoan, Tóm tắt, Abstract) vẫn giữ nguyên như bản mẫu để nhóm tự điền. Trước khi nộp cần:
+
+1. Điền các trang trước Mục lục, rồi xoá các comment hướng dẫn của bản mẫu (Review → Delete → Delete All Comments in Document).
+2. Chèn ảnh Hình 4.7 vào chỗ đang tô vàng.
+3. Nhấn Ctrl+A rồi F9 (hoặc chuột phải vào Mục lục và các danh mục, chọn **Update Field** → **Update entire table**) để Word cập nhật số trang.
+4. Xuất lại bản PDF từ Word.
 
 ## Tài khoản dùng thử
 
