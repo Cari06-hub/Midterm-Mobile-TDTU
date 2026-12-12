@@ -16,7 +16,7 @@ Toàn bộ dữ liệu được lưu trên **Cloud Firestore** và mọi danh s�
 - [`docs/Report_midterm_mobile.docx`](docs/Report_midterm_mobile.docx): bản Word để chỉnh sửa.
 - [`docs/Report_midterm_mobile.pdf`](docs/Report_midterm_mobile.pdf): bản PDF để xem nhanh.
 
-Báo cáo dùng mẫu Template_VN của khoa, tiếng Việt, tập trung vào các sơ đồ phân tích và thiết kế; tài liệu tham khảo đánh số theo kiểu [1]–[10]. Hướng dẫn cài đặt và tài khoản dùng thử nằm trong README này thay cho phụ lục.
+Báo cáo dùng mẫu Template_VN của khoa, tiếng Việt, tập trung vào các sơ đồ phân tích và thiết kế; tài liệu tham khảo đánh số theo kiểu [1]–[10]. Phụ lục của báo cáo trình bày hướng dẫn cài đặt và các tài khoản dùng thử, giống các mục bên dưới.
 
 Khi sửa file Word, chạy `git pull` trước để tránh hai người cùng sửa một bản. Sửa xong, nhấn Ctrl+A rồi F9 để Word cập nhật Mục lục và số trang, rồi xuất lại bản PDF.
 
